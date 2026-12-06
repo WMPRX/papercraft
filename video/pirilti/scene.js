@@ -425,7 +425,7 @@ const SHOTS = [
   [54.9, END, { tgt: [0.5, 5, -11], azim: 0.22, pitch: 30, dist: 32 }, { tgt: [0, 3, -9], azim: -0.06, pitch: 48, dist: 66 }],
 ];
 const camAt = (t) => {
-  if (t >= 37.0 && t < 40.4) { const k = ease(37, 40.4, t), bp = babyAt(t), tgt = [bp.x, 1.0, bp.z], azim = lerp(0.38, 0.22, k), pitch = lerp(36, 32, k), dist = lerp(16, 14, k);
+  if (t >= 37.0 && t < 40.4) { const k = ease(37, 40.4, t), bp = babyAt(t), tgt = [bp.x, 1.0, bp.z], azim = lerp(-0.15, -0.3, k), pitch = lerp(50, 44, k), dist = lerp(17, 15, k);
     return { tgt, yaw: azim, dist, pitchDeg: pitch, pos: polarCameraPos({ target: tgt, azim, pitchDeg: pitch, dist, time: t, drift: 0.04 }) }; }
   const s = SHOTS.find(([a, b]) => t >= a && t < b) || SHOTS[SHOTS.length - 1];
   const [a, b, A, B] = s, k = ease(a, b, t) * 0.85 + ((t - a) / (b - a)) * 0.15;   // eased, never fully still

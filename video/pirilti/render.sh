@@ -17,4 +17,4 @@ ffmpeg -y -i audio/narration.mp3 -i audio/music.wav -i audio/paper.wav -filter_c
 afade=t=in:d=0.3,afade=t=out:st=65.2:d=1.8[out]" -map "[out]" -c:a pcm_s16le audio/mix.wav
 ffmpeg -y -framerate 30 -i frames/f_%05d.jpg -i audio/mix.wav \
   -vf "fade=t=in:d=0.4,fade=t=out:st=65.6:d=1.4,scale=out_color_matrix=bt709:out_range=tv,format=yuv420p,setparams=color_primaries=bt709:color_trc=bt709:colorspace=bt709:range=tv" \
-  -c:v libx264 -profile:v high -preset slow -crf 18 -g 30 -bf 2 -c:a aac -b:a 192k -ar 48000 -ac 2 -shortest -movflags +faststart pirilti_short.mp4
+  -c:v libx264 -profile:v high -preset slow -crf 22 -maxrate 12M -bufsize 24M -g 30 -bf 2 -c:a aac -b:a 192k -ar 48000 -ac 2 -shortest -movflags +faststart pirilti_short.mp4
